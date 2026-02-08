@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>챗봇 UI</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="phone">
+      <!-- Header -->
+      <header class="topbar">
+        <button class="topbar-left" type="button" aria-label="back">
+          <span class="chev">‹</span>
+          <span class="title-blue">챗봇</span><span class="title-black">과 대화중</span>
+        </button>
+        <button class="topbar-right" type="button">다른질문하기</button>
+      </header>
+
+      <!-- Chat area -->
+      <main id="chat" class="chat">
+        <!-- 금융 이슈 카드 -->
+        <section class="msg-row">
+          <div class="avatar avatar-ai">AI</div>
+          <div class="msg-col">
+            <div class="meta">오후 <span class="time" data-time></span></div>
+
+            <div class="card">
+              <div class="card-title">알아두면 좋은 오늘의 금융 이슈는?</div>
+
+              <div class="card-icons">
+                <div class="ico c1"></div>
+                <div class="ico c2"></div>
+                <div class="ico c3"></div>
+                <div class="ico c4"></div>
+              </div>
+
+              <div class="card-body">
+                <div class="card-highlight">
+                  <span class="hl">[아마존 실적 실망]</span> 소식이 있어요.
+                </div>
+                <div class="card-desc">관련 테마 수익률 변화를 발 빠르게 살펴 볼까요?</div>
+              </div>
+
+              <button id="btnDetail" class="card-btn" type="button">
+                자세히 보러가기 <span class="ext">↗</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 인사 메시지 -->
+        <section class="msg-row">
+          <div class="avatar avatar-bot"></div>
+          <div class="msg-col">
+            <div class="meta">오후 <span class="time" data-time></span></div>
+
+            <div class="bubble bot">
+              <div>안녕하세요. <span class="linkish">임영서</span> 고객님 !</div>
+              <div>신한은행 AI 챗봇이에요.</div>
+              <div>무엇을 도와드릴까요?</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick chips -->
+        <section class="chips" id="chips">
+          <button class="chip active" data-text="마이신한포인트 조회" type="button">마이신한포인트 조회</button>
+          <button class="chip" data-text="마이신한포인트" type="button">마이신한포인트</button>
+          <button class="chip" data-text="이체한도 변경" type="button">이체한도 변경</button>
+          <button class="chip" data-text="나라 사랑 통장" type="button">나라 사랑 통장</button>
+          <button class="chip" data-text="자주찾는메뉴" type="button">자주찾는메뉴</button>
+          <button class="chip" data-text="금융용어사전" type="button">금융용어사전</button>
+          <button class="chip" data-text="금융계산기" type="button">금융계산기</button>
+        </section>
+
+        <!-- 추천 배너 -->
+        <section class="banner" id="banner">
+          <div class="banner-left">
+            <div class="banner-badge">AI 추천</div>
+            <div class="banner-text">예적금 알아보세요</div>
+          </div>
+          <div class="banner-arrow">›</div>
+        </section>
+
+        <!-- messages appended here -->
+        <div id="tail"></div>
+      </main>
+
+      <!-- Composer -->
+      <footer class="composer">
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="menu">
+          <span class="grid"></span>
+        </button>
+        <input
+          id="input"
+          class="input"
+          placeholder="궁금한점을 입력하세요."
+          autocomplete="off"
+        />
+        <button class="icon-btn mic" id="micBtn" type="button" aria-label="mic">
+          <span class="mic-ico"></span>
+        </button>
+        <button class="send" id="sendBtn" type="button">전송</button>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
